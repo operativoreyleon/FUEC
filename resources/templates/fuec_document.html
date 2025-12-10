@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Formato FUEC</title>
+  <style>
+    @page {
+      size: 612pt 792pt;
+      margin: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 12px;
+      background-color: #f9f9f9;
+      margin: 5px;
+      padding: 0px;
+      color: #000;
+    }
+
+    .container {
+      background-image: url("../static/logo-background.jpg");
+      background-size: 50%;
+      background-repeat: no-repeat;
+      background-position: center;
+      background-color: rgba(255, 255, 255, 0.58);
+      background-blend-mode: color-dodge;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      border-radius: 8px;
+      padding: 5px;
+      max-width: 816px;
+      height: 1037px;
+      margin: 0 0;
+      /* border-top: 4px solid #1B3E73; */
+      /* border: solid 2px black */
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #E4AC3D;
+      height: 100px;
+    }
+
+    .header h2 {
+      color: #1B3E73;
+      margin: 0;
+    }
+
+    .header p {
+      font-size: 12px;
+      margin: 5px 0;
+    }
+
+    .section {
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      margin-top: 4px;
+      padding: 4px;
+    }
+
+    .column-title {
+      background-color: #1B3E73;
+      color: white;
+      width: 4.6%;
+    }
+
+    .column-title-small {
+      background-color: #1B3E73;
+      color: white;
+      width: 8%;
+    }
+
+    .column-content {
+      width: 50%;
+    }
+
+    .column-content-small {
+      width: 130px;
+    }
+
+    .column-content-footer {
+      width: 70%;
+    }
+
+    .section-title {
+      background-color: #E4AC3D;
+      color: #000000;
+      font-weight: bold;
+      text-align: center;
+      padding: 4px;
+      border-radius: 4px;
+      margin-bottom: 4px;
+      font-size: 11px;
+    }
+
+    .section-title-nobackground {
+      color: #000;
+      font-weight: bold;
+      text-align: center;
+      border-radius: 4px;
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    tbody tr {
+      line-height: 1;
+    }
+
+    th {
+      font-size: 11px;
+    }
+
+    th,
+    td {
+      border: 1px solid #ddd;
+      padding: 4px;
+      text-align: left;
+      text-transform: uppercase;
+    }
+
+    td {
+      font-size: 10px;
+      color: #000000;
+    }
+
+    td.no-border {
+      border: none !important;
+    }
+
+    th {
+      background-color: #1B3E73;
+      color: white;
+    }
+
+    .small-text {
+      font-size: 8px;
+      font-style: italic;
+      color: #444;
+      text-transform: none;
+    }
+
+    img {
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    .img-footer {
+      background-image: url("../static/footer-fuec.png");
+    }
+
+    .footer {
+      position: relative;
+      width: 100%;
+      height: 65px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="header">
+      <div style="width: 100%; text-align: justify;">
+        <span style="display: inline-block; width: 50%; height: 85px;">
+          <img src="../static/logo-complete.png" style="width: 330px; height: 100px; border: none;" />
+        </span>
+        <span style="display: inline-block; width: 48%; text-align: right;">
+          <img src="../static/vigilado-transporte.png" style="width: 150px; vertical-align: 35px; border: none;" />
+        </span>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title-nobackground">
+        FORMATO ÚNICO DE EXTRACTO DE CONTRATO DEL SERVICIO PÚBLICO
+        DE TRANSPORTE TERRESTRE AUTOMOTOR ESPECIAL
+        <br />
+        No. 425008720202500010001
+      </div>
+      <!-- Reemplaza solo esta tabla del bloque “FORMATO ÚNICO DE EXTRACTO...” -->
+      <table>
+        <tr>
+          <td class="column-title"><strong>RAZÓN SOCIAL:</strong></td>
+          <td> TRANSPORTES REY LEON S.A.S.</td>
+          <td class="column-title"><strong>NIT:</strong></td>
+          <td>901277448 - 3</td>
+        </tr>
+        <tr>
+          <td class="column-title"><strong>CONTRATO N°:</strong></td>
+          <td class="column-content" colspan="3">0001</td>
+        </tr>
+        <tr>
+          <td class="column-title"><strong>CONTRATANTE:</strong></td>
+          <td>AGRICOLA EL REDIL S.A.S</td>
+          <td class="column-title"><strong>NIT/CC:</strong></td>
+          <td>901081397 - 3</td>
+        </tr>
+        <tr>
+          <td class="column-title"><strong>OBJETO CONTRATO:</strong></td>
+          <td colspan="3" class="column-content">
+            CONTRATO PARA TRANSPORTE EMPRESARIAL DEL PERSONAL OPERATIVO DE LA EMPRESA AGRICOLA EL REDIL S.A.S
+          </td>
+        </tr>
+        <tr>
+          <td class="column-title"><strong>CONVENIO:</strong></td>
+          <td>-</td>
+          <td class="column-title">NIT</td>
+          <td>-</td>
+        </tr>
+      </table>
+    </div>
+    <div>
+      <table>
+        <tr>
+          <td style="border: none; padding: 0px 2px 0px 0px; width: 50%;">
+            <div class="section">
+              <div class="section-title">VIGENCIA DE CONTRATO</div>
+              <table>
+                <tr>
+                  <td class="column-content-small" style="text-align: center;"><strong>FECHA DE INICIO:</strong></td>
+                  <td class="column-title-small" style="text-align: center;"><strong>DÍA</strong></td>
+                  <td style="text-align: center;">24</td>
+                  <td class="column-title-small" style="text-align: center;"><strong>MES</strong></td>
+                  <td style="text-align: center;">05</td>
+                  <td class="column-title-small" style="text-align: center;"><strong>AÑO</strong></td>
+                  <td style="text-align: center;">2025</td>
+                </tr>
+                <tr>
+                  <td class="column-content-small" style="text-align: center;"><strong>FECHA DE VENCIMIENTO:</strong>
+                  </td>
+                  <td class="column-title-small" style="text-align: center;"><strong>DÍA</strong></td>
+                  <td style="text-align: center;">05</td>
+                  <td class="column-title-small" style="text-align: center;"><strong>MES</strong></td>
+                  <td style="text-align: center;">06</td>
+                  <td class="column-title-small" style="text-align: center;"><strong>AÑO</strong></td>
+                  <td style="text-align: center;">2025</td>
+                </tr>
+              </table>
+            </div>
+          </td>
+          <td style="border: none; padding: 0px 0px 0px 2px; width: 50%;">
+            <div class="section">
+              <div class="section-title">RUTAS</div>
+              <table>
+                <tr>
+                  <td class="column-title-small"><strong>ORIGEN:</strong></td>
+                  <td class="column-content-small">CHINQUIQUIRA, BOYACÁ</td>
+                  <td class="column-title-small"><strong>DESTINO:</strong></td>
+                  <td class="column-content-small">NEMOCON, C/MARCA</td>
+                </tr>
+                <tr>
+                  <td class="column-title-small"><strong>RUTA:</strong></td>
+                  <td class="column-content-small">RUTA BOYACÁ</td>
+                  <td class="column-title-small"><strong>TRAYECTORIA:</strong></td>
+                  <td colspan="3" class="column-content-small">IDA Y VUELTA</td>
+                </tr>
+              </table>
+            </div>
+          </td>
+        </tr>
+      </table>
+    </div>
+    <div class="section">
+      <div class="section-title">CARACTERÍSTICAS DEL VEHÍCULO</div>
+      <table>
+        <tr>
+          <th>PLACA</th>
+          <th>MODELO</th>
+          <th>MARCA</th>
+          <th>CLASE</th>
+          <th>No. INTERNO</th>
+          <th>TARJETA DE OPERACIÓN #</th>
+        </tr>
+        <tr>
+          <td>UFU436</td>
+          <td>2005</td>
+          <td>FB4J</td>
+          <td>BUSETA</td>
+          <td>2802</td>
+          <td>464214</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="section-title">DATOS DEL CONDUCTOR</div>
+      <table>
+        <tr>
+          <th>CONDUCTOR</th>
+          <th>NOMBRE Y APELLIDOS</th>
+          <th>N° DE CÉDULA</th>
+          <th>N° LICENCIA COND</th>
+          <th>VIGENCIA</th>
+        </tr>
+        <tr>
+          <td style="text-align: center;">1</td>
+          <td>SERGIO ANDRÉS PINILLA LANCHEROS</td>
+          <td>1076669074</td>
+          <td>1076669074</td>
+          <td>06/05/2028</td>
+        </tr>
+        <tr>
+          <td style="text-align: center;">2</td>
+          <td>-</td>
+          <td>-</td>
+          <td>-</td>
+          <td>-</td>
+        </tr>
+        <tr>
+          <td style="text-align: center;">3</td>
+          <td>-</td>
+          <td>-</td>
+          <td>-</td>
+          <td>-</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="section-title">RESPONSABLE DEL CONTRATO</div>
+      <table>
+        <tr>
+          <th>NOMBRE Y APELLIDOS</th>
+          <th>IDENTIFICACIÓN</th>
+          <th>DIRECCIÓN</th>
+          <th>TELÉFONO</th>
+        </tr>
+        <tr>
+          <td>LILIANA MARTINEZ DIAZ</td>
+          <td>52964603</td>
+          <td>VEREDA RIO GRANDE - CAJICA</td>
+          <td>3115389139</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="section">
+      <table>
+        <tr>
+          <th>DATOS DE LA EMPRESA DE TRANSPORTE</th>
+          <th>FIRMA DEL GERENTE</th>
+        </tr>
+        <tr>
+          <td style="padding: 0 5;" class="column-content-footer">
+            Dirección: Calle 33 # 9A - 25 Local 3, Ibagué - Tolima<br />
+            Teléfonos: 315 069 3337 <br />
+            Correo: gerencia@transreyleon.com
+          </td>
+          <td style="padding: 0; text-align: center;">
+            <img style="border: none; width: 160px; height: 65px;" src="../static/sello.png" />
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="section" style="padding-bottom: 0">
+      <div class="section-title" style="margin: 0">OTROS DATOS DE INTERÉS</div>
+      <table>
+        <tr style="vertical-align: top;">
+          <td style="border: none; padding: 10px 2px 0px 10px; width: 60%;">
+            <p class="small-text">
+              <strong>Resolución 6652 de 27 de Diciembre de 2019: " Artículo 8. Documentos electrónicos.</strong> Las
+              empresas
+              de
+              Servicio Público de
+              Transporte Terrestre Automotor Especial podrán hacer uso de mensajes de datos para el envío y
+              actualización
+              de la información y uso
+              de firmas digitales en el FUEC para el cumplimiento de la presente norma, acogiéndose a las
+              disposiciones
+              señaladas en la Ley 527 de
+              1999 y el Decreto 1074 de 2015 o las normas que los modifiquen, adicionen o sustituyan."<br /><br />
+              <strong>Circular MT-20201130000751 del 3 de Enero de 2020:</strong> Aclara las condiciones para la
+              expedición del
+              FUEC
+              y elimina la necesidad de
+              especificar los puntos intermedios del recorrido y la obligación de que el contratante sea uno de los
+              pasajeros.
+            </p>
+          </td>
+          <td
+            style="border: none; padding: 0; width: 40%; height: 100%; vertical-align: top; text-align: center; padding: 2px;">
+            <img src="../static/qr.png"
+              style="height: 100%; width: 160px; display: block; margin: 0 auto; border: none;" />
+          </td>
+        </tr>
+      </table>
+    </div>
+    <div class="footer">
+      <img src="../static/footer-fuec.png" width="100%" height="65px" style="border: none" />
+      <div style="
+            position: absolute;
+            bottom: 40px;
+            left: 20px;
+            font-size: 11px;
+            color: white;
+            width: 80%;
+            letter-spacing: 1px;
+            font-family: Arial, Helvetica, sans-serif;
+          ">
+        <img width="15" style="border: none" src="../static/icon-call.png" />
+        315 069 3337
+      </div>
+      <div style="
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            font-size: 11px;
+            color: white;
+            width: 80%;
+            letter-spacing: 1px;
+            font-family: Arial, Helvetica, sans-serif;
+          ">
+        <img width="15" style="border: none" src="../static/icon-location.png" />
+        Calle 33 # 9A - 25 Local 3, Ibagué - Tolima
+      </div>
+      <div style="
+            position: absolute;
+            bottom: 3px;
+            left: 150px;
+            font-size: 12px;
+            color: #DD9E1F;
+            width: 80%;
+            letter-spacing: 2px;
+            font-family: 'Cambria', sans-serif;
+          ">
+        SERVICIO DE TRANSPORTE ESPECIAL (Sector Salud - Escolar - Turismo)
+      </div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="header">
+      <div style="width: 100%; text-align: justify;">
+        <span style="display: inline-block; width: 49%;">
+          <img src="../static/logo-complete.png" style="width: 330px; height: 100px; border: none;" />
+        </span>
+        <span style="display: inline-block; width: 49%; text-align: right;">
+          <img src="../static/vigilado-transporte.png" style="width: 150px; vertical-align: 35px; border: none;" />
+        </span>
+      </div>
+    </div>
+    <div class="content" style="padding: 0px 40px 0px 20px;">
+      <div style="margin-top: 5px; font-family: 'Cambria', sans-serif; font-size: 13px; line-height: 1.4;">
+        <div style="text-align: center">
+          <strong>INSTRUCTIVO PARA LA DETERMINACIÓN DEL NÚMERO CONSECUTIVO DEL (FUEC)</strong>
+        </div>
+        <p style="margin-left: 25px; margin-bottom: 0;">El Formato Único de Extracto del Contrato (FUEC) estará
+          constituido por los
+          siguientes números:</p>
+        <ul>
+          <li>
+            <strong>a)</strong>
+            Los tres primeros dígitos de izquierda a derecha corresponderán al código de la Dirección Territorial que
+            otorgó la
+            habilitación o de aquella a la cual se hubiera trasladado la empresa de Servicio Público de Transporte
+            Terrestre
+            Automotor Especial.
+          </li><br />
+          <table style="border-collapse: collapse; font-family: 'Cambria', sans-serif; font-size: 12px;">
+            <thead>
+              <tr style="background-color: #f2f2f2;">
+                <th style="width: 50%;">Región</th>
+                <th>Código</th>
+                <th style="width: 50%;">Región</th>
+                <th>Código</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Antioquia-Chocó</td>
+                <td>305</td>
+                <td>Huila-Caquetá</td>
+                <td>441</td>
+              </tr>
+              <tr>
+                <td>Atlántico</td>
+                <td>208</td>
+                <td>Magdalena</td>
+                <td>247</td>
+              </tr>
+              <tr>
+                <td>Bolívar-San Andrés y Providencia</td>
+                <td>213</td>
+                <td>Meta-Vaupés-Vichada</td>
+                <td>550</td>
+              </tr>
+              <tr>
+                <td>Boyacá-Casanare</td>
+                <td>415</td>
+                <td>Nariño-Putumayo</td>
+                <td>352</td>
+              </tr>
+              <tr>
+                <td>Caldas</td>
+                <td>317</td>
+                <td>Norte de Santander-Arauca</td>
+                <td>454</td>
+              </tr>
+              <tr>
+                <td>Cauca</td>
+                <td>319</td>
+                <td>Quindío</td>
+                <td>363</td>
+              </tr>
+              <tr>
+                <td>Cesar</td>
+                <td>220</td>
+                <td>Risaralda</td>
+                <td>366</td>
+              </tr>
+              <tr>
+                <td>Córdoba-Sucre</td>
+                <td>223</td>
+                <td>Santander</td>
+                <td>468</td>
+              </tr>
+              <tr>
+                <td>Cundinamarca</td>
+                <td>425</td>
+                <td>Tolima</td>
+                <td>473</td>
+              </tr>
+              <tr>
+                <td>Guajira</td>
+                <td>241</td>
+                <td>Valle del Cauca</td>
+                <td>376</td>
+              </tr>
+            </tbody>
+          </table><br />
+          <li>
+            <strong>b)</strong>
+            Los cuatro números siguientes señalaran el número de la resolución mediante la cual se otorgó la
+            habilitación
+            de la
+            empresa. En caso que la resolución no tenga estos dígitos, los faltantes serán completados con ceros a la
+            izquierda.
+          </li><br />
+          <li>
+            <strong>c)</strong>
+            Los siguientes dos dígitos corresponden al año (dos últimos dígitos) en que fue habilitada la empresa.
+          </li><br />
+          <li>
+            <strong>d)</strong>
+            A continuación, cuatro dígitos que corresponderán al año en el que se expide el extracto del contrato.
+          </li><br />
+          <li>
+            <strong>e)</strong>
+            Posteriormente, cuatro dígitos que identifican el número del contrato. La numeración de los contratos debe
+            ser
+            consecutiva, establecida por cada empresa y continuará con la numeración dada a los contratos de prestación
+            del
+            servicio celebrados para el transporte de estudiantes, empleados, turistas, usuarios del servicio de salud y
+            grupos
+            específicos de usuarios, en vigencia de la resolución 3068 de 2014.
+          </li><br />
+          <li>
+            <strong>f)</strong>
+            Finalmente, los cuatro últimos dígitos corresponderán al número consecutivo del extracto de contrato que se
+            expida para la ejecución de cada contrato. Se debe expedir un nuevo extracto por vencimiento del plazo
+            inicial
+            del
+            mismo o por cambio del vehículo.
+          </li>
+        </ul>
+        <div style="margin-left: 25px;">
+          <strong>EJEMPLO:</strong>
+          Empresa habilitada por la Dirección Territorial de Cundinamarca, bajo Resolución de Habilitacción
+          No. 1234 en el año 2009, que en el año 2010, para el contrato No. 230, expide el extracto de contrato No.
+          0001.
+          Según la información descrita, el número del Formato Único de Extracto del Contrato "FUEC" de veintiún digitos
+          será: 425123409201002300001.
+        </div>
+      </div>
+    </div>
+    <div class="footer" style="margin-top: 100px">
+      <img src="../static/footer-fuec.png" width="100%" height="65px" style="border: none" />
+      <div style="
+            position: absolute;
+            bottom: 40px;
+            left: 20px;
+            font-size: 11px;
+            color: white;
+            width: 80%;
+            letter-spacing: 1px;
+            font-family: Arial, Helvetica, sans-serif;
+          ">
+        <img width="15" style="border: none" src="../static/icon-call.png" />
+        315 069 3337
+      </div>
+      <div style="
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            font-size: 11px;
+            color: white;
+            width: 80%;
+            letter-spacing: 1px;
+            font-family: Arial, Helvetica, sans-serif;
+          ">
+        <img width="15" style="border: none" src="../static/icon-location.png" />
+        Calle 33 # 9A - 25 Local 3, Ibagué - Tolima
+      </div>
+      <div style="
+            position: absolute;
+            bottom: 3px;
+            left: 150px;
+            font-size: 12px;
+            color: #DD9E1F;
+            width: 80%;
+            letter-spacing: 2px;
+            font-family: 'Cambria', sans-serif;
+          ">
+        SERVICIO DE TRANSPORTE ESPECIAL (Sector Salud - Escolar - Turismo)
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>
