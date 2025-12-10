@@ -1,0 +1,84 @@
+import pandas as pd
+import qrcode
+import pdfkit
+import os
+from jinja2 import Environment, FileSystemLoader
+
+# --- CONFIGURACIÓN ---
+RUTA_EXCEL = "base_datos.xlsx"     # Tu archivo Excel
+CARPETA_SALIDA = "pdfs_finales"    # Donde se guardan los PDF
+CARPETA_QR = "temp_qr"             # Temporales para imágenes QR
+
+# Configuración de wkhtmltopdf (SI ESTÁ EN EL PATH DE WINDOWS NO ES NECESARIO ESTA LINEA)
+# path_wkhtmltopdf = r'C:\Program Files\wkhtmltopdf\bin\wkhtmltopdf.exe'
+# config = pdfkit.configuration(wkhtmltopdf=path_wkhtmltopdf)
+# Si ya está en variables de entorno, usa: config = None
+config = None 
+
+# Crear carpetas si no existen
+os.makedirs(CARPETA_SALIDA, exist_ok=True)
+os.makedirs(CARPETA_QR, exist_ok=True)
+
+# 1. CARGAR DATOS DE EXCEL
+# Asumimos que el Excel tiene columnas: ID, Nombre, Cargo, Fecha, URL
+df = pd.read_excel(RUTA_EXCEL)
+
+# 2. PREPARAR ENTORNO DE PLANTILLA HTML
+env = Environment(loader=FileSystemLoader('.'))
+template = env.get_template('plantilla.html')
+
+print(f"Procesando {len(df)} registros del Excel...")
+
+# 3. RECORRER CADA FILA DEL EXCEL
+for index, fila in df.iterrows():
+    try:
+        # Datos extraídos de la fila actual
+        user_id = str(fila['ID'])
+        nombre = fila['Nombre']
+        url_web = fila['URL']
+        
+        # A. GENERAR CÓDIGO QR
+        nombre_qr_img = f"qr_{user_id}.png"
+        ruta_qr_completa = os.path.abspath(os.path.join(CARPETA_QR, nombre_qr_img))
+        
+        qr = qrcode.QRCode(box_size=10, border=2)
+        qr.add_data(url_web)
+        qr.make(fit=True)
+        img = qr.make_image(fill_color="black", back_color="white")
+        img.save(ruta_qr_completa)
+        
+        # B. RENDERIZAR HTML CON DATOS
+        # Aquí pasamos las variables de Python a la plantilla HTML
+        html_renderizado = template.render(
+            id=user_id,
+            nombre=nombre,
+            cargo=fila['Cargo'],
+            fecha=fila['Fecha'],
+            url_consulta=url_web,
+            ruta_qr=ruta_qr_completa  # Pasamos la ruta absoluta de la imagen
+        )
+        
+        # C. GUARDAR PDF
+        nombre_pdf = f"Documento_{user_id}_{nombre.replace(' ', '_')}.pdf"
+        ruta_pdf = os.path.join(CARPETA_SALIDA, nombre_pdf)
+        
+        # Opciones para el PDF (márgenes, tamaño página)
+        options = {
+            'page-size': 'Letter',
+            'encoding': "UTF-8",
+            'margin-top': '0.75in',
+            'margin-right': '0.75in',
+            'margin-bottom': '0.75in',
+            'margin-left': '0.75in',
+            "enable-local-file-access": "" # CRUCIAL para que lea la imagen local del QR
+        }
+        
+        # Generar el PDF desde el string HTML renderizado
+        pdfkit.from_string(html_renderizado, ruta_pdf, configuration=config, options=options)
+        
+        print(f"[OK] Generado: {nombre_pdf}")
+
+    except Exception as e:
+        print(f"[ERROR] Fila {index}: {e}")
+
+print("--- Proceso finalizado. Revisa la carpeta de salida ---")
